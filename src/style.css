@@ -164,8 +164,33 @@ img { display: block; max-width: 100%; height: auto; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq p { margin: 0 4px 24px; color: var(--blue-ink); font-size: 16.5px; max-width: 46em; }
 
+/* pitch: photo + why me */
+.pitch { border-top: 1px solid var(--line-dark); }
+.pitch__grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: start; }
+.pitch__photo { margin: 0; position: sticky; top: 120px; }
+.pitch__photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line-dark); }
+.pitch__photo figcaption { margin-top: 12px; }
+.pitch__title { margin: 12px 0 20px; font: 300 clamp(64px, 8vw, 112px)/.88 var(--f-display); }
+.pitch__lead { margin: 0 0 40px; font-size: 18px; line-height: 1.7; opacity: .92; max-width: 34em; }
+.proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line-dark); }
+.proof li { padding: 24px 0 24px 24px; border-bottom: 1px solid var(--line-dark); }
+.proof li:nth-child(even) { padding-inline-start: 24px; border-inline-start: 1px solid var(--line-dark); }
+.proof__n { font: 400 12px/1 var(--f-mono); opacity: .7; }
+.proof h3 { margin: 10px 0 8px; font: 300 38px/.95 var(--f-display); }
+.proof p { margin: 0; font-size: 15px; opacity: .88; }
+.pitch__quote { margin: 96px auto 0; max-width: 900px; text-align: center; }
+.pitch__quote p { margin: 0; font: 300 clamp(34px, 4.4vw, 56px)/1.05 var(--f-display); }
+@media (max-width: 900px) {
+  .pitch__grid { grid-template-columns: 1fr; gap: 40px; }
+  .pitch__photo { position: static; max-width: 420px; }
+}
+@media (max-width: 560px) {
+  .proof { grid-template-columns: 1fr; }
+  .proof li, .proof li:nth-child(even) { padding-inline: 0; border-inline-start: 0; }
+}
+
 /* contact */
-.contact { text-align: center; border-top: 1px solid var(--line-dark); }
+.contact__inner { text-align: center; margin-top: 120px; padding-top: 96px; border-top: 1px solid var(--line-dark); }
 .contact__title { margin: 12px 0 16px; font: 300 clamp(80px, 13vw, 180px)/.86 var(--f-display); }
 .contact__cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 

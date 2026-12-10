@@ -9,7 +9,7 @@ SRC = os.path.join(HERE, "render")
 OUT = os.path.join(HERE, "..", "public", "img", "work")
 BLUE = (0, 0, 242)
 PAPER = (210, 214, 255)
-CELL = 6
+CELL = 5
 
 
 def halftone(path, out):
