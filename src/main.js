@@ -3,36 +3,63 @@ import { initTerminal } from './terminal.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-import('./core.js').then((m) => m.initCore(document.getElementById('core'), { reduced })).catch(() => {
-  document.documentElement.classList.add('no-webgl');
-});
-initTerminal(document.getElementById('term-out'), document.getElementById('term-form'));
+import('./core.js')
+  .then((m) => m.initCore(document.getElementById('core'), { reduced }))
+  .catch(() => document.getElementById('core')?.remove());
 
-// top bar background after scrolling
-const topbar = document.querySelector('.topbar');
-const onScroll = () => topbar.classList.toggle('is-scrolled', window.scrollY > 24);
+const run = initTerminal(document.getElementById('term-out'), document.getElementById('term-form'));
+
+// sidebar items in the hero window run their command
+document.querySelectorAll('.window__side li').forEach((li) => {
+  li.style.cursor = 'pointer';
+  li.addEventListener('click', () => {
+    document.querySelectorAll('.window__side li').forEach((x) => {
+      x.classList.toggle('on', x === li);
+      x.textContent = `${x === li ? '●' : '○'} ${x.textContent.slice(2)}`;
+    });
+    run(li.textContent.slice(2).trim());
+  });
+});
+
+// engraving-style rays behind the hero title
+const rays = document.getElementById('rays');
+if (rays) {
+  const NS = 'http://www.w3.org/2000/svg';
+  rays.setAttribute('viewBox', '0 0 1000 800');
+  rays.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  const cx = 500, cy = 430;
+  for (let i = 0; i < 140; i++) {
+    const a = (i / 140) * Math.PI * 2;
+    const r0 = 210 + ((i * 37) % 60);
+    const r1 = 520 + ((i * 53) % 260);
+    const l = document.createElementNS(NS, 'line');
+    l.setAttribute('x1', cx + Math.cos(a) * r0);
+    l.setAttribute('y1', cy + Math.sin(a) * r0);
+    l.setAttribute('x2', cx + Math.cos(a) * r1);
+    l.setAttribute('y2', cy + Math.sin(a) * r1);
+    l.setAttribute('stroke', '#F2F2F2');
+    l.setAttribute('stroke-width', i % 5 ? '0.8' : '1.6');
+    l.setAttribute('opacity', String(0.25 + ((i * 13) % 10) / 20));
+    rays.appendChild(l);
+  }
+}
+
+// nav border after scrolling
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 24);
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-// reveal sections on scroll
-const revealables = document.querySelectorAll('.sec-head, .about__text, .stat, .card, .log__item, .stack__group, .edu, .contact > *');
+// reveal on scroll
+const revealables = document.querySelectorAll('.h2, .sec-lead, .feature, .banner, .row, .surface, .faq details, .contact__inner > *');
 revealables.forEach((el) => el.classList.add('reveal'));
 const io = new IntersectionObserver((entries) => {
   for (const e of entries) {
     if (!e.isIntersecting) continue;
     const siblings = [...e.target.parentElement.children];
-    e.target.style.transitionDelay = `${Math.min(siblings.indexOf(e.target), 5) * 60}ms`;
+    e.target.style.transitionDelay = `${Math.min(siblings.indexOf(e.target) % 3, 2) * 90}ms`;
     e.target.classList.add('is-in');
     io.unobserve(e.target);
   }
 }, { rootMargin: '0px 0px -8% 0px' });
 revealables.forEach((el) => io.observe(el));
-
-// cursor spotlight on cards
-document.querySelectorAll('.card').forEach((card) => {
-  card.addEventListener('pointermove', (e) => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    card.style.setProperty('--my', `${e.clientY - r.top}px`);
-  });
-});

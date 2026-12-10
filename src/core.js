@@ -1,57 +1,39 @@
 // Hero 3D: the "agent core" modeled in Blender (blender/agent_core.py), exported to glb.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 export async function initCore(canvas, { reduced }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-  camera.position.set(0, 0.4, 8.2);
-
-  scene.add(new THREE.AmbientLight(0x9fd8d2, 0.35));
-  const key = new THREE.DirectionalLight(0xdffaf6, 2.2);
-  key.position.set(3, 4, 5);
-  scene.add(key);
-  const rim = new THREE.PointLight(0x00a19b, 40, 20);
-  rim.position.set(-3, -1, -2);
-  scene.add(rim);
+  camera.position.set(0, 0.2, 8.6);
 
   const gltf = await new GLTFLoader().loadAsync('/models/agent_core.glb');
   const root = gltf.scene;
   scene.add(root);
 
+  const paper = new THREE.MeshBasicMaterial({ color: 0xf2f2f2 });
+  const coreFill = new THREE.MeshBasicMaterial({ color: 0x0000c2 });
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0xf2f2f2, transparent: true, opacity: 0.85 });
   const parts = {};
   root.traverse((o) => {
     if (o.name) parts[o.name] = o;
-    if (o.isMesh && o.material) {
-      const m = o.material;
-      if (m.emissiveIntensity !== undefined && m.emissive && m.emissive.getHex() !== 0) {
-        m.emissiveIntensity = m.name === 'glow' ? 1.8 : 0.35;
-      }
-      if (m.name === 'core') { m.metalness = 0.95; m.roughness = 0.22; }
+    if (!o.isMesh) return;
+    if (o.material?.name === 'core') {
+      o.material = coreFill;
+      o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 1), edgeMat));
+    } else {
+      o.material = paper;
     }
   });
-
-  const composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.38, 0.5, 0.55);
-  composer.addPass(bloom);
-  composer.addPass(new OutputPass());
 
   const resize = () => {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
-    composer.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   };
@@ -89,7 +71,7 @@ export async function initCore(canvas, { reduced }) {
     root.rotation.y = tilt.y + scroll * 1.2;
     root.position.y = Math.sin(clock.elapsedTime * 0.6) * 0.06 * speed;
 
-    composer.render();
+    renderer.render(scene, camera);
   };
   frame();
 }

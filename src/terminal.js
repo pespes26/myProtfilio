@@ -30,7 +30,7 @@ const commands = {
 const escape = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function initTerminal(out, form) {
-  if (!out || !form) return;
+  if (!out || !form) return () => {};
   const input = form.querySelector('input');
   const history = [];
   let hIdx = 0;
@@ -66,4 +66,5 @@ export function initTerminal(out, form) {
     if (e.key === 'ArrowUp' && hIdx > 0) { input.value = history[--hIdx]; e.preventDefault(); }
     if (e.key === 'ArrowDown') { hIdx = Math.min(hIdx + 1, history.length); input.value = history[hIdx] ?? ''; }
   });
+  return run;
 }

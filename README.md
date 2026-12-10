@@ -1,8 +1,10 @@
 # Bar Pesso · Portfolio
 
-Hebrew (RTL) one-page portfolio. Terminal / ASCII look inspired by the Hermes Agent site, built on my design signature (dark teal, Ubuntu Mono + Assistant/Heebo).
+Hebrew (RTL) one-page portfolio in the style of the Hermes Agent site: electric blue and paper white, condensed display type (Karantina for Hebrew, Mona Sans for Latin), halftone imagery.
 
-The hero "agent core" is modeled in Blender by a script (`blender/agent_core.py`), exported to glb, and rendered live with three.js.
+All 3D comes from Blender scripts:
+- `blender/agent_core.py` builds the hero "agent core", exported to glb and rendered live with three.js.
+- `blender/project_art.py` renders one scene per project, and `blender/halftone.py` turns the renders into blue halftone images.
 
 ## Run
 
@@ -21,6 +23,11 @@ python blender/agent_core.py --no-render  # glb only
 ```
 
 Outputs `public/models/agent_core.glb` and `public/img/agent_core.webp`.
+
+```bash
+python blender/project_art.py   # raw renders into blender/render/
+python blender/halftone.py      # needs Pillow, writes public/img/work/*.webp
+```
 
 ## Deploy to Cloudflare
 
