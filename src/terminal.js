@@ -11,7 +11,7 @@ const commands = {
     '  <span class="hl">contact</span>    how to reach me',
     '  <span class="hl">clear</span>      clear the screen',
   ].join('\n'),
-  whoami: () => 'Bar Pesso. Software & AI developer @ Logi Group.\nBuilding agents, RAG systems and privacy-first AI.\nFinal-year B.Sc. Information Systems Engineering, BGU.',
+  whoami: () => 'Bar Pesso. Software & AI developer @ Minrav IFM.\nBuilding agents, RAG systems and privacy-first AI.\nFinal-year B.Sc. Information Systems Engineering, BGU.',
   projects: () => [
     '<span class="hl">tender-analysis</span>   LLM engine for Hebrew tender documents',
     '<span class="hl">finance-platform</span>  legacy workflows to cloud-native',
