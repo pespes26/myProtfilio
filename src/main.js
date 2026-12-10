@@ -63,3 +63,31 @@ const io = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: '0px 0px -8% 0px' });
 revealables.forEach((el) => io.observe(el));
+
+// lightbox for real project photos
+const box = document.getElementById('lightbox');
+if (box) {
+  const img = box.querySelector('img');
+  const cap = box.querySelector('figcaption');
+  let list = [];
+  let idx = 0;
+  const show = (i) => {
+    idx = (i + list.length) % list.length;
+    img.src = list[idx].dataset.full;
+    img.alt = list[idx].dataset.caption;
+    cap.textContent = list[idx].dataset.caption;
+  };
+  document.querySelectorAll('[data-gallery]').forEach((g) => {
+    const items = [...g.querySelectorAll('.gallery__item')];
+    items.forEach((btn, i) => btn.addEventListener('click', () => { list = items; show(i); box.showModal(); }));
+  });
+  // RTL: "previous" sits on the right
+  box.querySelector('.lightbox__nav--prev').addEventListener('click', () => show(idx - 1));
+  box.querySelector('.lightbox__nav--next').addEventListener('click', () => show(idx + 1));
+  box.querySelector('.lightbox__close').addEventListener('click', () => box.close());
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') show(idx - 1);
+    if (e.key === 'ArrowLeft') show(idx + 1);
+  });
+}

@@ -125,6 +125,26 @@ img { display: block; max-width: 100%; height: auto; }
 @media (max-width: 980px) { .features { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .features { grid-template-columns: 1fr; gap: 56px; } .feature p:not(.label) { min-height: 0; } }
 
+/* real photo strips under a render */
+.gallery { margin-top: 16px; }
+.gallery__label { color: var(--blue); margin-bottom: 8px; }
+.gallery__row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.gallery__item { padding: 0; border: 1px solid var(--line-light); background: none; cursor: zoom-in; overflow: hidden; }
+.gallery__item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s var(--ease), filter .2s; }
+.gallery__item:hover img { transform: scale(1.06); }
+.gallery__item:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(0, 0, 145, .94); color: var(--paper); }
+.lightbox::backdrop { background: rgba(0, 0, 0, .4); }
+.lightbox[open] { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; }
+.lightbox figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0; }
+.lightbox img { max-width: 100%; max-height: 80vh; object-fit: contain; border: 1px solid var(--line-dark); }
+.lightbox figcaption { font-size: 15px; text-align: center; }
+.lightbox button { background: none; border: 0; color: var(--paper); font: 300 32px/1 var(--f-latin); cursor: pointer; padding: 12px; }
+.lightbox__close { position: absolute; top: 16px; inset-inline-end: 16px; font-size: 24px !important; }
+.lightbox__nav:hover, .lightbox__close:hover { opacity: .7; }
+@media (max-width: 640px) { .lightbox[open] { grid-template-columns: 40px 1fr 40px; } }
+
 /* experience: chips + banner + plan-style table */
 .chips { list-style: none; display: flex; gap: 6px; padding: 0; margin: 0 0 20px; }
 .chips li { font: 400 11px/1 var(--f-mono); border: 1px solid var(--blue); padding: 5px 8px; }
