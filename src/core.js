@@ -2,6 +2,21 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
+// Loads the glb directly, or from a JSON file holding it as base64 ({"glb": "..."})
+// for hosts that only serve web file types.
+async function loadModel(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`model ${res.status}`);
+  let buf;
+  if (url.endsWith('.json')) {
+    const { glb } = await res.json();
+    buf = Uint8Array.from(atob(glb), (c) => c.charCodeAt(0)).buffer;
+  } else {
+    buf = await res.arrayBuffer();
+  }
+  return new GLTFLoader().parseAsync(buf, '');
+}
+
 export async function initCore(canvas, { reduced }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -10,7 +25,7 @@ export async function initCore(canvas, { reduced }) {
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
   camera.position.set(0, 0.2, 8.6);
 
-  const gltf = await new GLTFLoader().loadAsync('/models/agent_core.glb');
+  const gltf = await loadModel(import.meta.env.VITE_MODEL_URL || 'models/agent_core.glb');
   const root = gltf.scene;
   scene.add(root);
 
