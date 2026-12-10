@@ -9,16 +9,12 @@ import('./core.js')
 
 const run = initTerminal(document.getElementById('term-out'), document.getElementById('term-form'));
 
-// sidebar items in the hero window run their command
-document.querySelectorAll('.window__side li').forEach((li) => {
-  li.style.cursor = 'pointer';
-  li.addEventListener('click', () => {
-    document.querySelectorAll('.window__side li').forEach((x) => {
-      x.classList.toggle('on', x === li);
-      x.textContent = `${x === li ? '●' : '○'} ${x.textContent.slice(2)}`;
-    });
-    run(li.textContent.slice(2).trim());
-  });
+// sidebar items in the hero window switch the terminal view
+const sideBtns = [...document.querySelectorAll('.window__side [data-cmd]')];
+sideBtns.forEach((btn) => btn.addEventListener('click', () => run(btn.dataset.cmd, { replace: true })));
+// keep the highlight in step with whatever ran, clicked or typed
+document.getElementById('term-out')?.addEventListener('term:run', (e) => {
+  sideBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cmd === e.detail)));
 });
 
 // engraving-style rays behind the hero title

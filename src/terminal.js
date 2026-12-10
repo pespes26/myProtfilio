@@ -43,13 +43,17 @@ export function initTerminal(out, form) {
     out.scrollTop = out.scrollHeight;
   };
 
-  const run = (raw) => {
+  // replace: clear the screen first (used by the sidebar, which switches views)
+  const run = (raw, { replace = false } = {}) => {
     const cmd = raw.trim().toLowerCase();
+    if (replace) out.innerHTML = '';
+    out.dispatchEvent(new CustomEvent('term:run', { detail: cmd, bubbles: true }));
     print(escape(raw), 'cmd');
     if (!cmd) return;
     if (cmd === 'clear') { out.innerHTML = ''; return; }
     const fn = commands[cmd];
     print(fn ? fn() : `command not found: ${escape(cmd)}. try <span class="hl">help</span>`);
+    if (replace) out.scrollTop = 0;
   };
 
   print('bar-pesso shell v1.0  ·  type <span class="hl">help</span> to start');
