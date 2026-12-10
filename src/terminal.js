@@ -11,11 +11,10 @@ const commands = {
     '  <span class="hl">contact</span>    how to reach me',
     '  <span class="hl">clear</span>      clear the screen',
   ].join('\n'),
-  whoami: () => 'Bar Pesso. Software & AI developer @ Minrav IFM.\nBuilding agents, RAG systems and privacy-first AI.\nFinal-year B.Sc. Information Systems Engineering, BGU.',
+  whoami: () => 'Bar Pesso. Software & AI developer @ Minrav IFM.\nBuilding agents, RAG systems and LLM tools.\nFinal-year B.Sc. Information Systems Engineering, BGU.',
   projects: () => [
     '<span class="hl">tender-analysis</span>   LLM engine for Hebrew tender documents',
     '<span class="hl">finance-platform</span>  legacy workflows to cloud-native',
-    '<span class="hl">private-ai</span>        on-prem and air-gapped AI for sensitive data',
     '<span class="hl">lab-rag</span>           RAG knowledge system with local LLMs',
     '<span class="hl">bgracing-ci</span>       CI/CD + Python to C++ for an autonomous race car',
     '<span class="hl">soc-automation</span>    Sentinel playbooks and KQL analytics',

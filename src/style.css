@@ -125,6 +125,11 @@ img { display: block; max-width: 100%; height: auto; }
 .feature p:not(.label) { margin: 0 0 24px; color: var(--blue-ink); font-size: 15.5px; line-height: 1.6; min-height: 5em; }
 .feature img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s var(--ease); }
 .feature:hover img { transform: scale(1.02); }
+@media (min-width: 981px) {
+  .feature--wide { grid-column: span 2; }
+  .feature--wide > img { aspect-ratio: 16 / 7; }
+  .feature--wide p:not(.label) { min-height: 0; max-width: 40em; }
+}
 @media (max-width: 980px) { .features { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .features { grid-template-columns: 1fr; gap: 56px; } .feature p:not(.label) { min-height: 0; } }
 

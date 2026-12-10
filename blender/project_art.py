@@ -133,21 +133,6 @@ def finance(s):
     cam_light(s, (4.0, -5.0, 3.0), (0.1, 0, 1.15))
 
 
-def private(s):
-    # a sealed vault: solid core inside a heavy wire cube
-    bpy.ops.mesh.primitive_cube_add(size=2.2)
-    put(wire(bpy.context.object, 0.07), mat(0.85, 0.3, 0.8))
-    bpy.ops.mesh.primitive_cube_add(size=1.4)
-    put(wire(bpy.context.object, 0.03), mat(0.6, 0.4, 0.6))
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.45, segments=48, ring_count=24)
-    o = bpy.context.object
-    bpy.ops.object.shade_smooth()
-    put(o, mat(1, emit=3))
-    bpy.context.scene.objects["Cube"].rotation_euler = (0.3, 0.2, 0.5)
-    bpy.context.scene.objects["Cube.001"].rotation_euler = (0.6, 0.4, 0.2)
-    cam_light(s, (3.4, -3.6, 2.4))
-
-
 def lab(s):
     # earth-like sphere with a scanning satellite and its swath
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1.3, segments=64, ring_count=32, location=(0, 0, -0.3))
@@ -261,7 +246,7 @@ def soc(s):
     cam_light(s, (0.8, -3.6, 3.6), (0, 0.2, 0))
 
 
-SCENES = {"tender": tender, "finance": finance, "private": private, "lab": lab, "racing": racing, "soc": soc}
+SCENES = {"tender": tender, "finance": finance, "lab": lab, "racing": racing, "soc": soc}
 
 for name, build in SCENES.items():
     s = reset()
