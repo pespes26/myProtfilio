@@ -51,7 +51,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
 // reveal on scroll
-const revealables = document.querySelectorAll('.h2, .sec-lead, .feature, .banner, .row, .surface, .faq details, .pitch__photo, .pitch__text > *, .proof li, .pitch__quote, .contact__inner > *');
+const revealables = document.querySelectorAll('.h2, .sec-lead, .feature, .banner, .row, .surface, .faq details, .about__photo, .pitch__text > *, .proof li, .pitch__quote, .contact__inner > *');
 revealables.forEach((el) => el.classList.add('reveal'));
 const io = new IntersectionObserver((entries) => {
   for (const e of entries) {
